@@ -1,0 +1,408 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #eff6ff;
+  background:
+    radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 30%),
+    linear-gradient(180deg, #08111f 0%, #101828 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: transparent;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.app-shell {
+  width: min(1280px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 20px 80px rgba(8, 15, 30, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.eyebrow {
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.muted {
+  color: #94a3b8;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  margin-top: 8px;
+  font-size: clamp(2.4rem, 4vw, 4.3rem);
+  line-height: 0.95;
+}
+
+.hero__subtitle {
+  max-width: 720px;
+  margin-top: 14px;
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+.hero-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.hero-summary span {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.14);
+  color: #dbeafe;
+  font-size: 0.9rem;
+}
+
+.hero-badge {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-badge span {
+  color: #7dd3fc;
+  font-size: 0.9rem;
+}
+
+.hero-badge strong {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.search-panel {
+  padding: 24px;
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.search-panel h2 {
+  font-size: 1.65rem;
+  margin: 6px 0 10px;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.search-grid label {
+  display: grid;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.search-grid input,
+.search-grid select {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.7);
+  color: #f8fafc;
+  padding: 14px 16px;
+  outline: none;
+}
+
+.search-grid input:focus,
+.search-grid select:focus {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.search-grid input::placeholder {
+  color: #64748b;
+}
+
+.metrics-grid,
+.charts-grid,
+.offers-grid,
+.roadmap-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.metrics-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  padding: 20px;
+}
+
+.metric-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.7rem;
+}
+
+.metric-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+}
+
+.metric-card__hint {
+  margin-top: 18px;
+  color: #94a3b8;
+  font-size: 0.92rem;
+}
+
+.charts-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+.chart-card {
+  padding: 20px;
+}
+
+.chart-card .recharts-surface {
+  overflow: visible;
+}
+
+.chart-card__header {
+  margin-bottom: 16px;
+}
+
+.chart-card h3 {
+  margin-top: 6px;
+  font-size: 1.1rem;
+}
+
+.chart-wrapper {
+  height: 280px;
+}
+
+.results-section {
+  margin-bottom: 24px;
+}
+
+.results-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.results-section__header h2,
+.roadmap h2 {
+  margin-top: 6px;
+  font-size: 1.6rem;
+}
+
+.highlight-chip {
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: rgba(56, 189, 248, 0.1);
+  color: #e0f2fe;
+  padding: 12px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.offers-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.offer-card {
+  padding: 20px;
+}
+
+.offer-card__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.offer-card__top h3 {
+  margin: 8px 0 6px;
+  font-size: 1.35rem;
+}
+
+.offer-card__price-block {
+  text-align: right;
+}
+
+.offer-card__price-block strong {
+  display: block;
+  font-size: 2rem;
+  margin-top: 4px;
+}
+
+.offer-card__total {
+  margin-top: 8px;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.offer-card__price-block small,
+.old-price {
+  display: block;
+}
+
+.old-price {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.offer-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  color: #cbd5e1;
+}
+
+.offer-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.tag {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: rgba(59, 130, 246, 0.15);
+  color: #dbeafe;
+  font-size: 0.82rem;
+}
+
+.empty-state {
+  padding: 24px;
+}
+
+.roadmap {
+  padding: 24px;
+}
+
+.roadmap-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+
+.roadmap-grid > div {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.roadmap-grid strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background: rgba(15, 23, 42, 0.96) !important;
+}
+
+@media (max-width: 1080px) {
+  .hero,
+  .charts-grid,
+  .offers-grid,
+  .metrics-grid,
+  .roadmap-grid,
+  .search-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 20px, 1000px);
+    padding-top: 20px;
+  }
+
+  .hero,
+  .charts-grid,
+  .offers-grid,
+  .metrics-grid,
+  .roadmap-grid,
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-summary {
+    flex-direction: column;
+  }
+
+  .results-section__header,
+  .offer-card__top {
+    flex-direction: column;
+  }
+
+  .offer-card__price-block {
+    text-align: left;
+  }
+}
